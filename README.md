@@ -36,7 +36,7 @@ Recomendamos o **Google Antigravity**, que tem limites de uso generosos para que
 
 Baixe este repositório do jeito mais simples para você:
 
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
+- **Com Git:** no terminal, rode `git clone https://github.com/josuehennemann/dio-agent.git`
 - **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
 
 Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
@@ -57,8 +57,35 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Segurança de crawler](skills/crawler-security-review/README.md) | Revisa se o seu crawler resiste a um site hostil | "Meu crawler é seguro? Revisa comigo?" |
+| [Consumo seguro de API](skills/api-consumption-review/README.md) | Revisa se o seu código confia demais em uma API externa | "Consumo a API de um parceiro. O que pode dar errado?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+
+---
+
+## 🛡️ Especialização em segurança
+
+Muito material ensina a proteger o que você **oferece**. Estas duas skills cuidam do que você **consome**: o site que o seu crawler visita e a API que o seu sistema chama. A ideia é a mesma nas duas: dado que vem de fora não é confiável.
+
+O agente pergunta o contexto, avalia impacto, probabilidade e severidade, e só então orienta a correção.
+
+Para praticar, o [laboratório em Go](lab/README.md) traz um login, um crawler e um cliente de API, nas versões vulnerável e segura, e servidores hostis para atacá-los. Tudo roda na sua máquina, só com a biblioteca padrão do Go.
+
+**Como testar:** abra o projeto no harness, como nos [3 passos](#-comece-em-3-passos), e peça: "Revise a segurança do crawler em `lab/cmd/crawler-vulnerable`".
+
+**Melhoria escolhida:** toda análise sai no mesmo formato, com impacto, probabilidade e severidade, para comparar um caso com outro.
+
+**O que foi criado ou alterado**
+
+| Arquivo | O que mudou |
+|---|---|
+| `skills/crawler-security-review/` | Skill nova |
+| `skills/api-consumption-review/` | Skill nova |
+| `agent/knowledge/security-basics.md` | Conhecimento novo: fundamentos, severidade e boas práticas |
+| `agent/persona.md` | Postura do agente em assuntos de segurança |
+| `AGENTS.md` | Registro das skills e do conhecimento, e o limite de uso só defensivo |
+| `lab/` | Laboratório para praticar |
 
 ---
 
@@ -120,8 +147,9 @@ dio-agent/
 ├── CLAUDE.md                Atalho para o Claude Code
 ├── agent/
 │   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   └── knowledge/           O que o agente sabe sobre a DIO e sobre segurança
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+├── lab/                     Laboratório de segurança em Go
 └── docs/
     ├── glossary.md          Glossário de termos
     └── youcom-mcp.md        Como conectar a busca do You.com
